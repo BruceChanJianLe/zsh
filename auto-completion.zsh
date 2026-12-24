@@ -60,7 +60,7 @@ _comp_refresh() {
 _comp_refresh pixi  pixi completion --shell zsh
 _comp_refresh gh    gh completion -s zsh
 _comp_refresh herdr herdr completion zsh
-_comp_refresh rex rex completion zsh
+_comp_refresh rex   rex completion zsh
 
 unset -f _comp_refresh
 
