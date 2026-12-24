@@ -522,6 +522,7 @@ _arguments "${_arguments_options[@]}" : \
 '(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '--json[Output in JSON format]' \
+'--describe[Describe configuration options with their type, default, and a short explanation]' \
 '(--config-file)--no-config[Don'\''t read system or user-level configuration files. Project-local \`<project>/.pixi/config.toml\` is still loaded]' \
 '(-g --global -s --system --shared -p --path)-l[Operation on project-local configuration]' \
 '(-g --global -s --system --shared -p --path)--local[Operation on project-local configuration]' \
@@ -551,6 +552,7 @@ _arguments "${_arguments_options[@]}" : \
 '(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '--json[Output in JSON format]' \
+'--describe[Describe configuration options with their type, default, and a short explanation]' \
 '(--config-file)--no-config[Don'\''t read system or user-level configuration files. Project-local \`<project>/.pixi/config.toml\` is still loaded]' \
 '(-g --global -s --system --shared -p --path)-l[Operation on project-local configuration]' \
 '(-g --global -s --system --shared -p --path)--local[Operation on project-local configuration]' \
@@ -927,6 +929,246 @@ _arguments "${_arguments_options[@]}" : \
 '::editor -- The editor to use, defaults to `EDITOR` environment variable or `nano` on Unix and `notepad` on Windows:_default' \
 && ret=0
 ;;
+(exclude-newer)
+_arguments "${_arguments_options[@]}" : \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+":: :_pixi__subcmd__global__subcmd__exclude-newer_commands" \
+"*::: :->exclude-newer" \
+&& ret=0
+
+    case $state in
+    (exclude-newer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-global-exclude-newer-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--no-sync[Only edit the manifest, without syncing the environments]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+':cutoff -- The cutoff\: an RFC 3339 timestamp, a date like `2026-01-01`, or a duration relative to the time of the solve like `7d`:_default' \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--no-sync[Only edit the manifest, without syncing the environments]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+'--cutoff=[Only exempt the releases published up to this cutoff\: \`now\`, an RFC 3339 timestamp, a date like \`2026-01-01\`, which includes the whole day in UTC, or a duration like \`7d\`, which moves with the current time. Defaults to \`now\` for specs with a version, e.g. \`openssl==3.2.1\`]:CUTOFF:_default' \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'(--cutoff)--no-cutoff[Exempt every matching release, including the ones published in the future]' \
+'--no-sync[Only edit the manifest, without syncing the environments]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+'*::specs -- The releases to exempt, e.g. `python`, `python=3.13.*` or `conda-forge\:\:ruff`:_default' \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--no-sync[Only edit the manifest, without syncing the environments]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+'*::packages -- The packages whose exemptions are removed:_default' \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--dry-run[Only show the stale exemptions, without removing them]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-global-exclude-newer-help-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
 (install)
 _arguments "${_arguments_options[@]}" : \
 '--git=[The git url, e.g. \`https\://github.com/user/repo.git\`]:GIT:_default' \
@@ -1630,7 +1872,7 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '*-q[Decrease logging verbosity (quiet mode)]' \
 '*--quiet[Decrease logging verbosity (quiet mode)]' \
 '--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
-'*::environments -- Specifies the environments that are to be updated:_default' \
+'*::environments -- The environments to update. Defaults to all environments:_default' \
 && ret=0
 ;;
 (upgrade)
@@ -1689,6 +1931,7 @@ _arguments "${_arguments_options[@]}" : \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '-i[Invert tree and show what depends on a given package in the regex argument]' \
 '--invert[Invert tree and show what depends on a given package in the regex argument]' \
+'--json[Output the dependency tree as JSON]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -1706,6 +1949,7 @@ _arguments "${_arguments_options[@]}" : \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '-i[Invert tree and show what depends on a given package in the regex argument]' \
 '--invert[Invert tree and show what depends on a given package in the regex argument]' \
+'--json[Output the dependency tree as JSON]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -1735,6 +1979,46 @@ _arguments "${_arguments_options[@]}" : \
 (edit)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
+;;
+(exclude-newer)
+_arguments "${_arguments_options[@]}" : \
+":: :_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer_commands" \
+"*::: :->exclude-newer" \
+&& ret=0
+
+    case $state in
+    (exclude-newer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-global-help-exclude-newer-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
 ;;
 (install)
 _arguments "${_arguments_options[@]}" : \
@@ -1951,6 +2235,246 @@ _arguments "${_arguments_options[@]}" : \
 '::editor -- The editor to use, defaults to `EDITOR` environment variable or `nano` on Unix and `notepad` on Windows:_default' \
 && ret=0
 ;;
+(exclude-newer)
+_arguments "${_arguments_options[@]}" : \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+":: :_pixi__subcmd__global__subcmd__exclude-newer_commands" \
+"*::: :->exclude-newer" \
+&& ret=0
+
+    case $state in
+    (exclude-newer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-global-exclude-newer-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--no-sync[Only edit the manifest, without syncing the environments]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+':cutoff -- The cutoff\: an RFC 3339 timestamp, a date like `2026-01-01`, or a duration relative to the time of the solve like `7d`:_default' \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--no-sync[Only edit the manifest, without syncing the environments]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+'--cutoff=[Only exempt the releases published up to this cutoff\: \`now\`, an RFC 3339 timestamp, a date like \`2026-01-01\`, which includes the whole day in UTC, or a duration like \`7d\`, which moves with the current time. Defaults to \`now\` for specs with a version, e.g. \`openssl==3.2.1\`]:CUTOFF:_default' \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'(--cutoff)--no-cutoff[Exempt every matching release, including the ones published in the future]' \
+'--no-sync[Only edit the manifest, without syncing the environments]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+'*::specs -- The releases to exempt, e.g. `python`, `python=3.13.*` or `conda-forge\:\:ruff`:_default' \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--no-sync[Only edit the manifest, without syncing the environments]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+'*::packages -- The packages whose exemptions are removed:_default' \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--dry-run[Only show the stale exemptions, without removing them]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-global-exclude-newer-help-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
 (install)
 _arguments "${_arguments_options[@]}" : \
 '--git=[The git url, e.g. \`https\://github.com/user/repo.git\`]:GIT:_default' \
@@ -2654,7 +3178,7 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '*-q[Decrease logging verbosity (quiet mode)]' \
 '*--quiet[Decrease logging verbosity (quiet mode)]' \
 '--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
-'*::environments -- Specifies the environments that are to be updated:_default' \
+'*::environments -- The environments to update. Defaults to all environments:_default' \
 && ret=0
 ;;
 (upgrade)
@@ -2713,6 +3237,7 @@ _arguments "${_arguments_options[@]}" : \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '-i[Invert tree and show what depends on a given package in the regex argument]' \
 '--invert[Invert tree and show what depends on a given package in the regex argument]' \
+'--json[Output the dependency tree as JSON]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -2730,6 +3255,7 @@ _arguments "${_arguments_options[@]}" : \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '-i[Invert tree and show what depends on a given package in the regex argument]' \
 '--invert[Invert tree and show what depends on a given package in the regex argument]' \
+'--json[Output the dependency tree as JSON]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -2759,6 +3285,46 @@ _arguments "${_arguments_options[@]}" : \
 (edit)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
+;;
+(exclude-newer)
+_arguments "${_arguments_options[@]}" : \
+":: :_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer_commands" \
+"*::: :->exclude-newer" \
+&& ret=0
+
+    case $state in
+    (exclude-newer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-global-help-exclude-newer-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
 ;;
 (install)
 _arguments "${_arguments_options[@]}" : \
@@ -2859,12 +3425,14 @@ esac
 (info)
 _arguments "${_arguments_options[@]}" : \
 '(--no-config)--config-file=[Load configuration from this file instead of searching system and user-level paths. Project-local \`<project>/.pixi/config.toml\` is still merged on top]:PATH:_files' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
 '(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
 '(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
 '(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
 '(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '(--config-file)--no-config[Don'\''t read system or user-level configuration files. Project-local \`<project>/.pixi/config.toml\` is still loaded]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
 '--extended[Show cache and environment size]' \
 '--json[Whether to show the output as JSON or not]' \
 '-h[Display help information]' \
@@ -3142,6 +3710,8 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
 '--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
 '--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'*--with-constraint=[Temporarily constrain a conda package to the given match spec, e.g. \`--with-constraint '\''openssl>=3.5.4'\''\`]:MATCHSPEC:_default' \
+'*--with-pypi-constraint=[Temporarily constrain a PyPI package to the given PEP 508 requirement, e.g. \`--with-pypi-constraint '\''urllib3>=2.2.2'\''\`]:REQUIREMENT:_default' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '(--config-file)--no-config[Don'\''t read system or user-level configuration files. Project-local \`<project>/.pixi/config.toml\` is still loaded]' \
 '--run-post-link-scripts[Run post-link scripts (insecure)]' \
@@ -3230,7 +3800,7 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '--build-number=[An optional override for the package'\''s build number]:BUILD_NUMBER:_default' \
 '-b+[The directory to use for incremental builds artifacts]:BUILD_DIR:_files' \
 '--build-dir=[The directory to use for incremental builds artifacts]:BUILD_DIR:_files' \
-'--path=[The path to a directory containing a package manifest, or to a specific manifest file]:PATH:_files' \
+'*--path=[The path to a directory containing a package manifest, or to a specific manifest file]:PATH:_files' \
 '(--target-dir)--target-channel=[The target channel to publish packages to. Accepts a URL (prefix.dev, anaconda.org, cloudsmith\://, s3\://, quetz\://, artifactory\://) or a local filesystem path / \`file\://\` URL for an indexed local channel]:TARGET_CHANNEL:_default' \
 '(--target-dir)--to=[The target channel to publish packages to. Accepts a URL (prefix.dev, anaconda.org, cloudsmith\://, s3\://, quetz\://, artifactory\://) or a local filesystem path / \`file\://\` URL for an indexed local channel]:TARGET_CHANNEL:_default' \
 '(--target-channel)--target-dir=[The local filesystem path to copy the built package(s) into (no channel indexing)]:TARGET_DIR:_files' \
@@ -3545,13 +4115,16 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 _arguments "${_arguments_options[@]}" : \
 '(--no-config)--config-file=[Load configuration from this file instead of searching system and user-level paths. Project-local \`<project>/.pixi/config.toml\` is still merged on top]:PATH:_files' \
 '--offline=[Run without network access. Updating always requires the network, so this makes \`pixi self-update\` fail fast instead of attempting to connect]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
 '--version=[The desired version (to downgrade or upgrade to)]:VERSION:_default' \
 '--from-url=[The github releases URL, useful when behind a proxy, or using custom Pixi release]:FROM_URL:_default' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '(--config-file)--no-config[Don'\''t read system or user-level configuration files. Project-local \`<project>/.pixi/config.toml\` is still loaded]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
 '--dry-run[Only show release notes, do not modify the binary]' \
 '--force[Force download the desired version when not exactly same with the current. If no desired version, always replace with the latest version]' \
 '--no-release-note[Skip printing the release notes]' \
+'(--from-url)--nightly[Update to a development build of the \`main\` branch instead of a release]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -3964,6 +4537,7 @@ _arguments "${_arguments_options[@]}" : \
 '--no-install[Don'\''t modify the environment, only modify the lock file]' \
 '-i[Invert tree and show what depends on given package in the regex argument]' \
 '--invert[Invert tree and show what depends on given package in the regex argument]' \
+'--json[Output the dependency tree as JSON]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -3995,6 +4569,7 @@ _arguments "${_arguments_options[@]}" : \
 '--no-install[Don'\''t modify the environment, only modify the lock file]' \
 '-i[Invert tree and show what depends on given package in the regex argument]' \
 '--invert[Invert tree and show what depends on given package in the regex argument]' \
+'--json[Output the dependency tree as JSON]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -4137,6 +4712,8 @@ _arguments "${_arguments_options[@]}" : \
 '--api-key=[The Quetz API key, if none is provided, the token is read from the keychain / auth-file]:API_KEY:_default' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '--force[Force overwrite existing packages]' \
+'(--force)-s[Skip upload if package already exists]' \
+'(--force)--skip-existing[Skip upload if package already exists]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -4158,6 +4735,8 @@ _arguments "${_arguments_options[@]}" : \
 '(--username --password)-t+[Your Artifactory token for bearer authentication]:TOKEN:_default' \
 '(--username --password)--token=[Your Artifactory token for bearer authentication]:TOKEN:_default' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'-s[Skip upload if package already exists]' \
+'--skip-existing[Skip upload if package already exists]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -4206,6 +4785,8 @@ _arguments "${_arguments_options[@]}" : \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '-f[Replace files on conflict]' \
 '--force[Replace files on conflict]' \
+'-s[Skip upload if package already exists]' \
+'--skip-existing[Skip upload if package already exists]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -4227,6 +4808,9 @@ _arguments "${_arguments_options[@]}" : \
 '-u+[The URL to the Cloudsmith API server]:URL:_default' \
 '--url=[The URL to the Cloudsmith API server]:URL:_default' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--force[Force overwrite existing packages]' \
+'(--force)-s[Skip upload if package already exists]' \
+'(--force)--skip-existing[Skip upload if package already exists]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -4250,6 +4834,8 @@ _arguments "${_arguments_options[@]}" : \
 '--attestation=[Publish an attestation sidecar alongside the package]:ATTESTATION:_files' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
 '--force[Replace files if it already exists]' \
+'(--force)-s[Skip upload if package already exists]' \
+'(--force)--skip-existing[Skip upload if package already exists]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -5234,7 +5820,6 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '(-m --manifest-path -w --workspace)-s+[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
 '(-m --manifest-path -w --workspace)--script=[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
-'--prepend[Add the channel(s) to the beginning of the channels list, making them the highest priority]' \
 '--no-install[Don'\''t modify the environment, only modify the lock file]' \
 '--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
 '--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
@@ -5245,6 +5830,7 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
 '--tls-no-verify[Do not verify the TLS certificate of the server]' \
 '--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'--prepend[Deprecated\: use \`pixi workspace channel prepend\` instead]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -5281,7 +5867,6 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '(-m --manifest-path -w --workspace)-s+[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
 '(-m --manifest-path -w --workspace)--script=[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
-'--prepend[Add the channel(s) to the beginning of the channels list, making them the highest priority]' \
 '--no-install[Don'\''t modify the environment, only modify the lock file]' \
 '--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
 '--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
@@ -5292,6 +5877,7 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
 '--tls-no-verify[Do not verify the TLS certificate of the server]' \
 '--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'--prepend[Deprecated\: use \`pixi workspace channel prepend\` instead]' \
 '-h[Display help information]' \
 '--help[Display help information]' \
 '*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
@@ -5340,6 +5926,52 @@ _arguments "${_arguments_options[@]}" : \
 '--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
 && ret=0
 ;;
+(prepend)
+_arguments "${_arguments_options[@]}" : \
+'--priority=[Specify the channel priority]:PRIORITY:_default' \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'-f+[The name of the feature to modify]:FEATURE:{_pixi_complete_values workspace feature list --machine-readable}' \
+'--feature=[The name of the feature to modify]:FEATURE:{_pixi_complete_values workspace feature list --machine-readable}' \
+'(-f --feature)-e+[The environment to modify. The channel is written to the channels defined inline on the environment]:ENVIRONMENT:{_pixi_complete_values workspace environment list --machine-readable}' \
+'(-f --feature)--environment=[The environment to modify. The channel is written to the channels defined inline on the environment]:ENVIRONMENT:{_pixi_complete_values workspace environment list --machine-readable}' \
+'(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path -w --workspace)-s+[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
+'(-m --manifest-path -w --workspace)--script=[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--no-install[Don'\''t modify the environment, only modify the lock file]' \
+'--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
+'--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
+'--locked[Check if lock file is up-to-date before installing the environment, aborts when lock file isn'\''t up-to-date with the manifest file]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+'*::channel -- The channel name or URL:_default' \
+&& ret=0
+;;
 (remove)
 _arguments "${_arguments_options[@]}" : \
 '--priority=[Specify the channel priority]:PRIORITY:_default' \
@@ -5366,7 +5998,6 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '(-m --manifest-path -w --workspace)-s+[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
 '(-m --manifest-path -w --workspace)--script=[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
-'--prepend[Add the channel(s) to the beginning of the channels list, making them the highest priority]' \
 '--no-install[Don'\''t modify the environment, only modify the lock file]' \
 '--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
 '--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
@@ -5413,7 +6044,6 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '(-m --manifest-path -w --workspace)-s+[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
 '(-m --manifest-path -w --workspace)--script=[The path to a script with an embedded manifest\: a Python script containing PEP 723 metadata, or a file of any language containing a \`/// conda-script\` block]:SCRIPT:_files' \
 '--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
-'--prepend[Add the channel(s) to the beginning of the channels list, making them the highest priority]' \
 '--no-install[Don'\''t modify the environment, only modify the lock file]' \
 '--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
 '--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
@@ -5451,6 +6081,10 @@ _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
 (list)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prepend)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
@@ -6776,6 +7410,292 @@ esac
     ;;
 esac
 ;;
+(exclude-newer)
+_arguments "${_arguments_options[@]}" : \
+'(--no-config)--config-file=[Load configuration from this file instead of searching system and user-level paths. Project-local \`<project>/.pixi/config.toml\` is still merged on top]:PATH:_files' \
+'(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'(--config-file)--no-config[Don'\''t read system or user-level configuration files. Project-local \`<project>/.pixi/config.toml\` is still loaded]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+":: :_pixi__subcmd__workspace__subcmd__exclude-newer_commands" \
+"*::: :->exclude-newer" \
+&& ret=0
+
+    case $state in
+    (exclude-newer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-workspace-exclude-newer-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+'(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--pypi[Edit \`pypi-exclude-newer\`, which applies to PyPI packages, instead of \`exclude-newer\`. Locked PyPI packages are not re-solved, run \`pixi update\` for that]' \
+'--no-install[Don'\''t modify the environment, only modify the lock file]' \
+'--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
+'--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
+'--locked[Check if lock file is up-to-date before installing the environment, aborts when lock file isn'\''t up-to-date with the manifest file]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+':cutoff -- The cutoff\: an RFC 3339 timestamp, a date like `2026-01-01`, or a duration relative to the time of the solve like `7d`:_default' \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--pypi[Edit \`pypi-exclude-newer\`, which applies to PyPI packages, instead of \`exclude-newer\`. Locked PyPI packages are not re-solved, run \`pixi update\` for that]' \
+'--no-install[Don'\''t modify the environment, only modify the lock file]' \
+'--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
+'--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
+'--locked[Check if lock file is up-to-date before installing the environment, aborts when lock file isn'\''t up-to-date with the manifest file]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+'--cutoff=[Only exempt the releases published up to this cutoff\: \`now\`, an RFC 3339 timestamp, a date like \`2026-01-01\`, which includes the whole day in UTC, or a duration like \`7d\`, which moves with the current time. Defaults to \`now\` for specs with a version, e.g. \`openssl==3.2.1\`]:CUTOFF:_default' \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'(--cutoff)--no-cutoff[Exempt every matching release, including the ones published in the future]' \
+'--pypi[Edit \`pypi-exclude-newer\`, which applies to PyPI packages, instead of \`exclude-newer\`. Locked PyPI packages are not re-solved, run \`pixi update\` for that]' \
+'--no-install[Don'\''t modify the environment, only modify the lock file]' \
+'--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
+'--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
+'--locked[Check if lock file is up-to-date before installing the environment, aborts when lock file isn'\''t up-to-date with the manifest file]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+'*::specs -- The releases to exempt, e.g. `python`, `python=3.13.*` or `conda-forge\:\:ruff`. PyPI exemptions only take package names:_default' \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--pypi[Edit \`pypi-exclude-newer\`, which applies to PyPI packages, instead of \`exclude-newer\`. Locked PyPI packages are not re-solved, run \`pixi update\` for that]' \
+'--no-install[Don'\''t modify the environment, only modify the lock file]' \
+'--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
+'--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
+'--locked[Check if lock file is up-to-date before installing the environment, aborts when lock file isn'\''t up-to-date with the manifest file]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+'*::packages -- The packages whose exemptions are removed:_default' \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+'--auth-file=[Path to the file containing the authentication token]:AUTH_FILE:_files' \
+'--concurrent-downloads=[Max concurrent network requests, default is \`50\`]:CONCURRENT_DOWNLOADS:_default' \
+'--concurrent-solves=[Max concurrent solves, default is the number of CPUs]:CONCURRENT_SOLVES:_default' \
+'--pinning-strategy=[Set pinning strategy]:PINNING_STRATEGY:((semver\:"Default semver strategy e.g. \`1.2.3\` becomes \`>=1.2.3, <2\` but \`0.1.0\` becomes \`>=0.1.0, <0.2\`"
+minor\:"Pin the latest minor e.g. \`1.2.3\` becomes \`>=1.2.3, <1.3\`"
+major\:"Pin the latest major e.g. \`1.2.3\` becomes \`>=1.2.3, <2\`"
+latest-up\:"Pin to the latest version or higher. e.g. \`1.2.3\` becomes \`>=1.2.3\`"
+exact-version\:"Pin the version chosen by the solver. e.g. \`1.2.3\` becomes \`==1.2.3\`"
+no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))' \
+'--pypi-keyring-provider=[Specifies whether to use the keyring to look up credentials for PyPI]:PYPI_KEYRING_PROVIDER:(disabled subprocess)' \
+'--offline=[Run without network access, using only cached data. Commands fail if data is missing from the cache. Pass \`--offline=false\` to override an \`offline\` setting from the configuration]::OFFLINE:(true false)' \
+'--tls-root-certs=[Which TLS root certificates to use\: '\''webpki'\'' (bundled Mozilla roots) or '\''system'\'' (system store)]:TLS_ROOT_CERTS:_default' \
+'(-w --workspace)-m+[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-w --workspace)--manifest-path=[The path to \`pixi.toml\`, \`pyproject.toml\`, or the workspace directory]:MANIFEST_PATH:_files' \
+'(-m --manifest-path)-w+[Name of the workspace]:WORKSPACE:_default' \
+'(-m --manifest-path)--workspace=[Name of the workspace]:WORKSPACE:_default' \
+'--color=[Whether the log needs to be colored]:COLOR:(always never auto)' \
+'--dry-run[Only show the stale exemptions, without removing them]' \
+'--run-post-link-scripts[Run post-link scripts (insecure)]' \
+'--no-symbolic-links[Disallow symbolic links during package installation]' \
+'--no-hard-links[Disallow hard links during package installation]' \
+'--no-ref-links[Disallow ref links (copy-on-write) during package installation]' \
+'--tls-no-verify[Do not verify the TLS certificate of the server]' \
+'--use-environment-activation-cache[Use environment activation cache (experimental)]' \
+'-h[Display help information]' \
+'--help[Display help information]' \
+'*-v[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*--verbose[Increase logging verbosity (-v for warnings, -vv for info, -vvv for debug, -vvvv for trace)]' \
+'*-q[Decrease logging verbosity (quiet mode)]' \
+'*--quiet[Decrease logging verbosity (quiet mode)]' \
+'--no-progress[Hide all progress bars, always turned on if stderr is not a terminal]' \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+":: :_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help_commands" \
+"*::: :->help" \
+&& ret=0
+
+    case $state in
+    (help)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-workspace-exclude-newer-help-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(help)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+        esac
+    ;;
+esac
+;;
 (feature)
 _arguments "${_arguments_options[@]}" : \
 '(--no-config)--config-file=[Load configuration from this file instead of searching system and user-level paths. Project-local \`<project>/.pixi/config.toml\` is still merged on top]:PATH:_files' \
@@ -6955,6 +7875,7 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '(--config-file)--no-config[Don'\''t read system or user-level configuration files. Project-local \`<project>/.pixi/config.toml\` is still loaded]' \
 '--ignore-pypi-errors[PyPI dependencies are not supported in the conda explicit spec file]' \
 '--ignore-source-errors[Source dependencies are not supported in the conda explicit spec file]' \
+'--sha256[Emit sha256 hashes instead of md5. Installing the result requires conda >=24.9 or mamba >=2.1]' \
 '--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
 '--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
 '--locked[Check if lock file is up-to-date before installing the environment, aborts when lock file isn'\''t up-to-date with the manifest file]' \
@@ -7004,6 +7925,7 @@ no-pin\:"No pinning, keep the requirement empty. e.g. \`1.2.3\` becomes \`*\`"))
 '(--config-file)--no-config[Don'\''t read system or user-level configuration files. Project-local \`<project>/.pixi/config.toml\` is still loaded]' \
 '--ignore-pypi-errors[PyPI dependencies are not supported in the conda explicit spec file]' \
 '--ignore-source-errors[Source dependencies are not supported in the conda explicit spec file]' \
+'--sha256[Emit sha256 hashes instead of md5. Installing the result requires conda >=24.9 or mamba >=2.1]' \
 '--no-lock-file-update[DEPRECATED\: use \`--frozen\` \`--no-install\`. Skips lock file updates]' \
 '--frozen[Install the environment as defined in the lock file, doesn'\''t update lock file if it isn'\''t up-to-date with the manifest file]' \
 '--locked[Check if lock file is up-to-date before installing the environment, aborts when lock file isn'\''t up-to-date with the manifest file]' \
@@ -7751,6 +8673,10 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
+(prepend)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
 (remove)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
@@ -7904,6 +8830,46 @@ _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
 (remove)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(exclude-newer)
+_arguments "${_arguments_options[@]}" : \
+":: :_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer_commands" \
+"*::: :->exclude-newer" \
+&& ret=0
+
+    case $state in
+    (exclude-newer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-workspace-help-exclude-newer-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prune)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
@@ -8222,6 +9188,46 @@ _arguments "${_arguments_options[@]}" : \
 (edit)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
+;;
+(exclude-newer)
+_arguments "${_arguments_options[@]}" : \
+":: :_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer_commands" \
+"*::: :->exclude-newer" \
+&& ret=0
+
+    case $state in
+    (exclude-newer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-help-global-exclude-newer-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prune)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
 ;;
 (install)
 _arguments "${_arguments_options[@]}" : \
@@ -8571,6 +9577,10 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
+(prepend)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
 (remove)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
@@ -8724,6 +9734,46 @@ _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
 (remove)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+        esac
+    ;;
+esac
+;;
+(exclude-newer)
+_arguments "${_arguments_options[@]}" : \
+":: :_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer_commands" \
+"*::: :->exclude-newer" \
+&& ret=0
+
+    case $state in
+    (exclude-newer)
+        words=($line[1] "${words[@]}")
+        (( CURRENT += 1 ))
+        curcontext="${curcontext%:*:*}:pixi-help-workspace-exclude-newer-command-$line[1]:"
+        case $line[1] in
+            (get)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(set)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unset)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(exempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(unexempt)
+_arguments "${_arguments_options[@]}" : \
+&& ret=0
+;;
+(prune)
 _arguments "${_arguments_options[@]}" : \
 && ret=0
 ;;
@@ -8915,13 +9965,13 @@ _pixi_commands() {
 'a:Add dependencies to the workspace' \
 'auth:Login to prefix.dev or anaconda.org servers to access private channels' \
 'build:Build a conda package from a Pixi package.' \
-'clean:Clean up workspaces/environments/caches' \
+'clean:Remove installed environments and/or caches' \
 'completion:Generate a shell completion script' \
 'config:Manage configuration' \
 'exec:Run a command in a temporary environment' \
 'x:Run a command in a temporary environment' \
-'global:Manage globally-installed packages' \
-'g:Manage globally-installed packages' \
+'global:Manage globally installed tools and their environments' \
+'g:Manage globally installed tools and their environments' \
 'info:Get information about the pixi installation and current workspace' \
 'init:Create a new workspace or script' \
 'import:Import a file into an environment in an existing workspace' \
@@ -8942,7 +9992,7 @@ _pixi_commands() {
 'shell:Start a shell in a pixi environment' \
 's:Start a shell in a pixi environment' \
 'shell-hook:Print a pixi environment activation script' \
-'task:Interact with tasks in a workspace' \
+'task:Manage the tasks in the workspace' \
 'tree:Show a tree of workspace dependencies' \
 't:Show a tree of workspace dependencies' \
 'update:Update dependencies to newer compatible versions' \
@@ -9038,7 +10088,7 @@ _pixi__subcmd__build_commands() {
 (( $+functions[_pixi__subcmd__clean_commands] )) ||
 _pixi__subcmd__clean_commands() {
     local commands; commands=(
-'cache:Clean the cache of your system which are touched by pixi' \
+'cache:Remove pixi'\''s global caches shared across all workspaces' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'pixi clean commands' commands "$@"
@@ -9051,7 +10101,7 @@ _pixi__subcmd__clean__subcmd__cache_commands() {
 (( $+functions[_pixi__subcmd__clean__subcmd__help_commands] )) ||
 _pixi__subcmd__clean__subcmd__help_commands() {
     local commands; commands=(
-'cache:Clean the cache of your system which are touched by pixi' \
+'cache:Remove pixi'\''s global caches shared across all workspaces' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'pixi clean help commands' commands "$@"
@@ -9171,26 +10221,27 @@ _pixi__subcmd__exec_commands() {
 (( $+functions[_pixi__subcmd__global_commands] )) ||
 _pixi__subcmd__global_commands() {
     local commands; commands=(
-'add:Adds dependencies to an environment' \
-'a:Adds dependencies to an environment' \
+'add:Add dependencies to a global environment' \
+'a:Add dependencies to a global environment' \
 'edit:Edit the global manifest file' \
-'install:Installs the defined packages in a globally accessible location and exposes their command line applications.' \
-'i:Installs the defined packages in a globally accessible location and exposes their command line applications.' \
-'uninstall:Uninstalls environments from the global environment.' \
-'remove:Removes dependencies from an environment' \
-'rm:Removes dependencies from an environment' \
-'list:Lists global environments with their dependencies and exposed commands. Can also display all packages within a specific global environment when using the --environment flag.' \
-'ls:Lists global environments with their dependencies and exposed commands. Can also display all packages within a specific global environment when using the --environment flag.' \
+'exclude-newer:Manage the \`exclude-newer\` configuration of the global manifest' \
+'install:Install packages globally and expose their executables.' \
+'i:Install packages globally and expose their executables.' \
+'uninstall:Uninstall global environments.' \
+'remove:Remove dependencies from a global environment' \
+'rm:Remove dependencies from a global environment' \
+'list:List all global environments, or when using \`--environment\` list all packages in a global environment.' \
+'ls:List all global environments, or when using \`--environment\` list all packages in a global environment.' \
 'sync:Sync global manifest with installed environments' \
 's:Sync global manifest with installed environments' \
 'expose:Interact with the exposure of binaries in the global environment' \
 'e:Interact with the exposure of binaries in the global environment' \
-'shortcut:Interact with the shortcuts on your machine' \
-'update:Updates environments in the global environment' \
+'shortcut:Manage application shortcuts of globally installed packages' \
+'update:Update global environments to the latest compatible package versions' \
 'upgrade:Upgrade specific package which is installed globally. This command has been removed, please use \`pixi global update\` instead' \
 'upgrade-all:Upgrade all globally installed packages This command has been removed, please use \`pixi global update\` instead' \
-'tree:Show a tree of dependencies for a specific global environment' \
-'t:Show a tree of dependencies for a specific global environment' \
+'tree:Show the dependency tree of a global environment' \
+'t:Show the dependency tree of a global environment' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'pixi global commands' commands "$@"
@@ -9204,6 +10255,97 @@ _pixi__subcmd__global__subcmd__add_commands() {
 _pixi__subcmd__global__subcmd__edit_commands() {
     local commands; commands=()
     _describe -t commands 'pixi global edit commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer_commands() {
+    local commands; commands=(
+'get:Show the \`exclude-newer\` configuration' \
+'set:Set the cutoff, packages uploaded after it are excluded from the solve.' \
+'unset:Remove the cutoff, packages uploaded after it are no longer excluded' \
+'exempt:Exempt package releases from the cutoff.' \
+'unexempt:Remove the exemptions of packages.' \
+'prune:Remove the exemptions that no longer exempt anything.' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'pixi global exclude-newer commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__exempt_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__exempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer exempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__get_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer get commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help_commands() {
+    local commands; commands=(
+'get:Show the \`exclude-newer\` configuration' \
+'set:Set the cutoff, packages uploaded after it are excluded from the solve.' \
+'unset:Remove the cutoff, packages uploaded after it are no longer excluded' \
+'exempt:Exempt package releases from the cutoff.' \
+'unexempt:Remove the exemptions of packages.' \
+'prune:Remove the exemptions that no longer exempt anything.' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'pixi global exclude-newer help commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__exempt_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__exempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer help exempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__get_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer help get commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__help_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer help help commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__prune_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__prune_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer help prune commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__set_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer help set commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__unexempt_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__unexempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer help unexempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__unset_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__help__subcmd__unset_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer help unset commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__prune_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__prune_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer prune commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__set_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer set commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__unexempt_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__unexempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer unexempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__exclude-newer__subcmd__unset_commands] )) ||
+_pixi__subcmd__global__subcmd__exclude-newer__subcmd__unset_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global exclude-newer unset commands' commands "$@"
 }
 (( $+functions[_pixi__subcmd__global__subcmd__expose_commands] )) ||
 _pixi__subcmd__global__subcmd__expose_commands() {
@@ -9251,19 +10393,20 @@ _pixi__subcmd__global__subcmd__expose__subcmd__remove_commands() {
 (( $+functions[_pixi__subcmd__global__subcmd__help_commands] )) ||
 _pixi__subcmd__global__subcmd__help_commands() {
     local commands; commands=(
-'add:Adds dependencies to an environment' \
+'add:Add dependencies to a global environment' \
 'edit:Edit the global manifest file' \
-'install:Installs the defined packages in a globally accessible location and exposes their command line applications.' \
-'uninstall:Uninstalls environments from the global environment.' \
-'remove:Removes dependencies from an environment' \
-'list:Lists global environments with their dependencies and exposed commands. Can also display all packages within a specific global environment when using the --environment flag.' \
+'exclude-newer:Manage the \`exclude-newer\` configuration of the global manifest' \
+'install:Install packages globally and expose their executables.' \
+'uninstall:Uninstall global environments.' \
+'remove:Remove dependencies from a global environment' \
+'list:List all global environments, or when using \`--environment\` list all packages in a global environment.' \
 'sync:Sync global manifest with installed environments' \
 'expose:Interact with the exposure of binaries in the global environment' \
-'shortcut:Interact with the shortcuts on your machine' \
-'update:Updates environments in the global environment' \
+'shortcut:Manage application shortcuts of globally installed packages' \
+'update:Update global environments to the latest compatible package versions' \
 'upgrade:Upgrade specific package which is installed globally. This command has been removed, please use \`pixi global update\` instead' \
 'upgrade-all:Upgrade all globally installed packages This command has been removed, please use \`pixi global update\` instead' \
-'tree:Show a tree of dependencies for a specific global environment' \
+'tree:Show the dependency tree of a global environment' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'pixi global help commands' commands "$@"
@@ -9277,6 +10420,48 @@ _pixi__subcmd__global__subcmd__help__subcmd__add_commands() {
 _pixi__subcmd__global__subcmd__help__subcmd__edit_commands() {
     local commands; commands=()
     _describe -t commands 'pixi global help edit commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer_commands] )) ||
+_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer_commands() {
+    local commands; commands=(
+'get:Show the \`exclude-newer\` configuration' \
+'set:Set the cutoff, packages uploaded after it are excluded from the solve.' \
+'unset:Remove the cutoff, packages uploaded after it are no longer excluded' \
+'exempt:Exempt package releases from the cutoff.' \
+'unexempt:Remove the exemptions of packages.' \
+'prune:Remove the exemptions that no longer exempt anything.' \
+    )
+    _describe -t commands 'pixi global help exclude-newer commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__exempt_commands] )) ||
+_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__exempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global help exclude-newer exempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__get_commands] )) ||
+_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global help exclude-newer get commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__prune_commands] )) ||
+_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__prune_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global help exclude-newer prune commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__set_commands] )) ||
+_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global help exclude-newer set commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__unexempt_commands] )) ||
+_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__unexempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global help exclude-newer unexempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__unset_commands] )) ||
+_pixi__subcmd__global__subcmd__help__subcmd__exclude-newer__subcmd__unset_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi global help exclude-newer unset commands' commands "$@"
 }
 (( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__expose_commands] )) ||
 _pixi__subcmd__global__subcmd__help__subcmd__expose_commands() {
@@ -9319,8 +10504,8 @@ _pixi__subcmd__global__subcmd__help__subcmd__remove_commands() {
 (( $+functions[_pixi__subcmd__global__subcmd__help__subcmd__shortcut_commands] )) ||
 _pixi__subcmd__global__subcmd__help__subcmd__shortcut_commands() {
     local commands; commands=(
-'add:Add a shortcut from an environment to your machine.' \
-'remove:Remove shortcuts from your machine' \
+'add:Add application shortcuts for packages in a global environment.' \
+'remove:Remove application shortcuts' \
     )
     _describe -t commands 'pixi global help shortcut commands' commands "$@"
 }
@@ -9382,8 +10567,8 @@ _pixi__subcmd__global__subcmd__remove_commands() {
 (( $+functions[_pixi__subcmd__global__subcmd__shortcut_commands] )) ||
 _pixi__subcmd__global__subcmd__shortcut_commands() {
     local commands; commands=(
-'add:Add a shortcut from an environment to your machine.' \
-'remove:Remove shortcuts from your machine' \
+'add:Add application shortcuts for packages in a global environment.' \
+'remove:Remove application shortcuts' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'pixi global shortcut commands' commands "$@"
@@ -9396,8 +10581,8 @@ _pixi__subcmd__global__subcmd__shortcut__subcmd__add_commands() {
 (( $+functions[_pixi__subcmd__global__subcmd__shortcut__subcmd__help_commands] )) ||
 _pixi__subcmd__global__subcmd__shortcut__subcmd__help_commands() {
     local commands; commands=(
-'add:Add a shortcut from an environment to your machine.' \
-'remove:Remove shortcuts from your machine' \
+'add:Add application shortcuts for packages in a global environment.' \
+'remove:Remove application shortcuts' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
     _describe -t commands 'pixi global shortcut help commands' commands "$@"
@@ -9458,11 +10643,11 @@ _pixi__subcmd__help_commands() {
 'add:Add dependencies to the workspace' \
 'auth:Login to prefix.dev or anaconda.org servers to access private channels' \
 'build:Build a conda package from a Pixi package.' \
-'clean:Clean up workspaces/environments/caches' \
+'clean:Remove installed environments and/or caches' \
 'completion:Generate a shell completion script' \
 'config:Manage configuration' \
 'exec:Run a command in a temporary environment' \
-'global:Manage globally-installed packages' \
+'global:Manage globally installed tools and their environments' \
 'info:Get information about the pixi installation and current workspace' \
 'init:Create a new workspace or script' \
 'import:Import a file into an environment in an existing workspace' \
@@ -9478,7 +10663,7 @@ _pixi__subcmd__help_commands() {
 'self-update:Update pixi to the latest version or a specific version' \
 'shell:Start a shell in a pixi environment' \
 'shell-hook:Print a pixi environment activation script' \
-'task:Interact with tasks in a workspace' \
+'task:Manage the tasks in the workspace' \
 'tree:Show a tree of workspace dependencies' \
 'update:Update dependencies to newer compatible versions' \
 'upgrade:Check if there are newer versions of the dependencies and upgrade them in the lock file and manifest file' \
@@ -9536,7 +10721,7 @@ _pixi__subcmd__help__subcmd__build_commands() {
 (( $+functions[_pixi__subcmd__help__subcmd__clean_commands] )) ||
 _pixi__subcmd__help__subcmd__clean_commands() {
     local commands; commands=(
-'cache:Clean the cache of your system which are touched by pixi' \
+'cache:Remove pixi'\''s global caches shared across all workspaces' \
     )
     _describe -t commands 'pixi help clean commands' commands "$@"
 }
@@ -9600,19 +10785,20 @@ _pixi__subcmd__help__subcmd__exec_commands() {
 (( $+functions[_pixi__subcmd__help__subcmd__global_commands] )) ||
 _pixi__subcmd__help__subcmd__global_commands() {
     local commands; commands=(
-'add:Adds dependencies to an environment' \
+'add:Add dependencies to a global environment' \
 'edit:Edit the global manifest file' \
-'install:Installs the defined packages in a globally accessible location and exposes their command line applications.' \
-'uninstall:Uninstalls environments from the global environment.' \
-'remove:Removes dependencies from an environment' \
-'list:Lists global environments with their dependencies and exposed commands. Can also display all packages within a specific global environment when using the --environment flag.' \
+'exclude-newer:Manage the \`exclude-newer\` configuration of the global manifest' \
+'install:Install packages globally and expose their executables.' \
+'uninstall:Uninstall global environments.' \
+'remove:Remove dependencies from a global environment' \
+'list:List all global environments, or when using \`--environment\` list all packages in a global environment.' \
 'sync:Sync global manifest with installed environments' \
 'expose:Interact with the exposure of binaries in the global environment' \
-'shortcut:Interact with the shortcuts on your machine' \
-'update:Updates environments in the global environment' \
+'shortcut:Manage application shortcuts of globally installed packages' \
+'update:Update global environments to the latest compatible package versions' \
 'upgrade:Upgrade specific package which is installed globally. This command has been removed, please use \`pixi global update\` instead' \
 'upgrade-all:Upgrade all globally installed packages This command has been removed, please use \`pixi global update\` instead' \
-'tree:Show a tree of dependencies for a specific global environment' \
+'tree:Show the dependency tree of a global environment' \
     )
     _describe -t commands 'pixi help global commands' commands "$@"
 }
@@ -9625,6 +10811,48 @@ _pixi__subcmd__help__subcmd__global__subcmd__add_commands() {
 _pixi__subcmd__help__subcmd__global__subcmd__edit_commands() {
     local commands; commands=()
     _describe -t commands 'pixi help global edit commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer_commands] )) ||
+_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer_commands() {
+    local commands; commands=(
+'get:Show the \`exclude-newer\` configuration' \
+'set:Set the cutoff, packages uploaded after it are excluded from the solve.' \
+'unset:Remove the cutoff, packages uploaded after it are no longer excluded' \
+'exempt:Exempt package releases from the cutoff.' \
+'unexempt:Remove the exemptions of packages.' \
+'prune:Remove the exemptions that no longer exempt anything.' \
+    )
+    _describe -t commands 'pixi help global exclude-newer commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__exempt_commands] )) ||
+_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__exempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help global exclude-newer exempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__get_commands] )) ||
+_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help global exclude-newer get commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__prune_commands] )) ||
+_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__prune_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help global exclude-newer prune commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__set_commands] )) ||
+_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help global exclude-newer set commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__unexempt_commands] )) ||
+_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__unexempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help global exclude-newer unexempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__unset_commands] )) ||
+_pixi__subcmd__help__subcmd__global__subcmd__exclude-newer__subcmd__unset_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help global exclude-newer unset commands' commands "$@"
 }
 (( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__expose_commands] )) ||
 _pixi__subcmd__help__subcmd__global__subcmd__expose_commands() {
@@ -9662,8 +10890,8 @@ _pixi__subcmd__help__subcmd__global__subcmd__remove_commands() {
 (( $+functions[_pixi__subcmd__help__subcmd__global__subcmd__shortcut_commands] )) ||
 _pixi__subcmd__help__subcmd__global__subcmd__shortcut_commands() {
     local commands; commands=(
-'add:Add a shortcut from an environment to your machine.' \
-'remove:Remove shortcuts from your machine' \
+'add:Add application shortcuts for packages in a global environment.' \
+'remove:Remove application shortcuts' \
     )
     _describe -t commands 'pixi help global shortcut commands' commands "$@"
 }
@@ -9785,9 +11013,9 @@ _pixi__subcmd__help__subcmd__shell-hook_commands() {
 (( $+functions[_pixi__subcmd__help__subcmd__task_commands] )) ||
 _pixi__subcmd__help__subcmd__task_commands() {
     local commands; commands=(
-'add:Add a command to the workspace' \
-'remove:Remove a command from the workspace' \
-'alias:Alias another specific command' \
+'add:Add a task to the workspace' \
+'remove:Remove a task from the workspace' \
+'alias:Add an alias task that runs one or more other tasks' \
 'list:List all tasks in the workspace' \
     )
     _describe -t commands 'pixi help task commands' commands "$@"
@@ -9885,6 +11113,7 @@ _pixi__subcmd__help__subcmd__workspace_commands() {
 'platform:Commands to manage workspace platforms' \
 'version:Commands to manage workspace version' \
 'environment:Commands to manage workspace environments' \
+'exclude-newer:Commands to manage the \`exclude-newer\` configuration of the workspace' \
 'feature:Commands to manage workspace features' \
 'export:Commands to export workspaces to other formats' \
 'name:Commands to manage workspace name' \
@@ -9965,8 +11194,9 @@ _pixi__subcmd__help__subcmd__workspace__subcmd__activation__subcmd__script__subc
 (( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__channel_commands] )) ||
 _pixi__subcmd__help__subcmd__workspace__subcmd__channel_commands() {
     local commands; commands=(
-'add:Adds a channel to the manifest and updates the lock file' \
+'add:Adds channels to the manifest and updates the lock file' \
 'list:List the channels in the manifest' \
+'prepend:Moves or adds channels to the front of the manifest'\''s channel list and updates the lock file' \
 'remove:Remove channel(s) from the manifest and updates the lock file' \
     )
     _describe -t commands 'pixi help workspace channel commands' commands "$@"
@@ -9980,6 +11210,11 @@ _pixi__subcmd__help__subcmd__workspace__subcmd__channel__subcmd__add_commands() 
 _pixi__subcmd__help__subcmd__workspace__subcmd__channel__subcmd__list_commands() {
     local commands; commands=()
     _describe -t commands 'pixi help workspace channel list commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__channel__subcmd__prepend_commands] )) ||
+_pixi__subcmd__help__subcmd__workspace__subcmd__channel__subcmd__prepend_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help workspace channel prepend commands' commands "$@"
 }
 (( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__channel__subcmd__remove_commands] )) ||
 _pixi__subcmd__help__subcmd__workspace__subcmd__channel__subcmd__remove_commands() {
@@ -10051,6 +11286,48 @@ _pixi__subcmd__help__subcmd__workspace__subcmd__environment__subcmd__list_comman
 _pixi__subcmd__help__subcmd__workspace__subcmd__environment__subcmd__remove_commands() {
     local commands; commands=()
     _describe -t commands 'pixi help workspace environment remove commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer_commands] )) ||
+_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer_commands() {
+    local commands; commands=(
+'get:Show the \`exclude-newer\` and \`pypi-exclude-newer\` configuration' \
+'set:Set the cutoff, packages uploaded after it are excluded from the solve.' \
+'unset:Remove the cutoff, packages uploaded after it are no longer excluded' \
+'exempt:Exempt package releases from the cutoff.' \
+'unexempt:Remove the exemptions of packages.' \
+'prune:Remove the exemptions that no longer exempt anything.' \
+    )
+    _describe -t commands 'pixi help workspace exclude-newer commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__exempt_commands] )) ||
+_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__exempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help workspace exclude-newer exempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__get_commands] )) ||
+_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help workspace exclude-newer get commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__prune_commands] )) ||
+_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__prune_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help workspace exclude-newer prune commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__set_commands] )) ||
+_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help workspace exclude-newer set commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__unexempt_commands] )) ||
+_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__unexempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help workspace exclude-newer unexempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__unset_commands] )) ||
+_pixi__subcmd__help__subcmd__workspace__subcmd__exclude-newer__subcmd__unset_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi help workspace exclude-newer unset commands' commands "$@"
 }
 (( $+functions[_pixi__subcmd__help__subcmd__workspace__subcmd__export_commands] )) ||
 _pixi__subcmd__help__subcmd__workspace__subcmd__export_commands() {
@@ -10329,11 +11606,11 @@ _pixi__subcmd__shell-hook_commands() {
 (( $+functions[_pixi__subcmd__task_commands] )) ||
 _pixi__subcmd__task_commands() {
     local commands; commands=(
-'add:Add a command to the workspace' \
-'a:Add a command to the workspace' \
-'remove:Remove a command from the workspace' \
-'rm:Remove a command from the workspace' \
-'alias:Alias another specific command' \
+'add:Add a task to the workspace' \
+'a:Add a task to the workspace' \
+'remove:Remove a task from the workspace' \
+'rm:Remove a task from the workspace' \
+'alias:Add an alias task that runs one or more other tasks' \
 'list:List all tasks in the workspace' \
 'ls:List all tasks in the workspace' \
 'help:Print this message or the help of the given subcommand(s)' \
@@ -10353,9 +11630,9 @@ _pixi__subcmd__task__subcmd__alias_commands() {
 (( $+functions[_pixi__subcmd__task__subcmd__help_commands] )) ||
 _pixi__subcmd__task__subcmd__help_commands() {
     local commands; commands=(
-'add:Add a command to the workspace' \
-'remove:Remove a command from the workspace' \
-'alias:Alias another specific command' \
+'add:Add a task to the workspace' \
+'remove:Remove a task from the workspace' \
+'alias:Add an alias task that runs one or more other tasks' \
 'list:List all tasks in the workspace' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
@@ -10526,6 +11803,7 @@ _pixi__subcmd__workspace_commands() {
 'platform:Commands to manage workspace platforms' \
 'version:Commands to manage workspace version' \
 'environment:Commands to manage workspace environments' \
+'exclude-newer:Commands to manage the \`exclude-newer\` configuration of the workspace' \
 'feature:Commands to manage workspace features' \
 'export:Commands to export workspaces to other formats' \
 'name:Commands to manage workspace name' \
@@ -10759,10 +12037,11 @@ _pixi__subcmd__workspace__subcmd__activation__subcmd__script__subcmd__remove_com
 (( $+functions[_pixi__subcmd__workspace__subcmd__channel_commands] )) ||
 _pixi__subcmd__workspace__subcmd__channel_commands() {
     local commands; commands=(
-'add:Adds a channel to the manifest and updates the lock file' \
-'a:Adds a channel to the manifest and updates the lock file' \
+'add:Adds channels to the manifest and updates the lock file' \
+'a:Adds channels to the manifest and updates the lock file' \
 'list:List the channels in the manifest' \
 'ls:List the channels in the manifest' \
+'prepend:Moves or adds channels to the front of the manifest'\''s channel list and updates the lock file' \
 'remove:Remove channel(s) from the manifest and updates the lock file' \
 'rm:Remove channel(s) from the manifest and updates the lock file' \
 'help:Print this message or the help of the given subcommand(s)' \
@@ -10777,8 +12056,9 @@ _pixi__subcmd__workspace__subcmd__channel__subcmd__add_commands() {
 (( $+functions[_pixi__subcmd__workspace__subcmd__channel__subcmd__help_commands] )) ||
 _pixi__subcmd__workspace__subcmd__channel__subcmd__help_commands() {
     local commands; commands=(
-'add:Adds a channel to the manifest and updates the lock file' \
+'add:Adds channels to the manifest and updates the lock file' \
 'list:List the channels in the manifest' \
+'prepend:Moves or adds channels to the front of the manifest'\''s channel list and updates the lock file' \
 'remove:Remove channel(s) from the manifest and updates the lock file' \
 'help:Print this message or the help of the given subcommand(s)' \
     )
@@ -10799,6 +12079,11 @@ _pixi__subcmd__workspace__subcmd__channel__subcmd__help__subcmd__list_commands()
     local commands; commands=()
     _describe -t commands 'pixi workspace channel help list commands' commands "$@"
 }
+(( $+functions[_pixi__subcmd__workspace__subcmd__channel__subcmd__help__subcmd__prepend_commands] )) ||
+_pixi__subcmd__workspace__subcmd__channel__subcmd__help__subcmd__prepend_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace channel help prepend commands' commands "$@"
+}
 (( $+functions[_pixi__subcmd__workspace__subcmd__channel__subcmd__help__subcmd__remove_commands] )) ||
 _pixi__subcmd__workspace__subcmd__channel__subcmd__help__subcmd__remove_commands() {
     local commands; commands=()
@@ -10808,6 +12093,11 @@ _pixi__subcmd__workspace__subcmd__channel__subcmd__help__subcmd__remove_commands
 _pixi__subcmd__workspace__subcmd__channel__subcmd__list_commands() {
     local commands; commands=()
     _describe -t commands 'pixi workspace channel list commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__channel__subcmd__prepend_commands] )) ||
+_pixi__subcmd__workspace__subcmd__channel__subcmd__prepend_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace channel prepend commands' commands "$@"
 }
 (( $+functions[_pixi__subcmd__workspace__subcmd__channel__subcmd__remove_commands] )) ||
 _pixi__subcmd__workspace__subcmd__channel__subcmd__remove_commands() {
@@ -10973,6 +12263,97 @@ _pixi__subcmd__workspace__subcmd__environment__subcmd__remove_commands() {
     local commands; commands=()
     _describe -t commands 'pixi workspace environment remove commands' commands "$@"
 }
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer_commands() {
+    local commands; commands=(
+'get:Show the \`exclude-newer\` and \`pypi-exclude-newer\` configuration' \
+'set:Set the cutoff, packages uploaded after it are excluded from the solve.' \
+'unset:Remove the cutoff, packages uploaded after it are no longer excluded' \
+'exempt:Exempt package releases from the cutoff.' \
+'unexempt:Remove the exemptions of packages.' \
+'prune:Remove the exemptions that no longer exempt anything.' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'pixi workspace exclude-newer commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__exempt_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__exempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer exempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__get_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer get commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help_commands() {
+    local commands; commands=(
+'get:Show the \`exclude-newer\` and \`pypi-exclude-newer\` configuration' \
+'set:Set the cutoff, packages uploaded after it are excluded from the solve.' \
+'unset:Remove the cutoff, packages uploaded after it are no longer excluded' \
+'exempt:Exempt package releases from the cutoff.' \
+'unexempt:Remove the exemptions of packages.' \
+'prune:Remove the exemptions that no longer exempt anything.' \
+'help:Print this message or the help of the given subcommand(s)' \
+    )
+    _describe -t commands 'pixi workspace exclude-newer help commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__exempt_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__exempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer help exempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__get_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer help get commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__help_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__help_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer help help commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__prune_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__prune_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer help prune commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__set_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer help set commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__unexempt_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__unexempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer help unexempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__unset_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__help__subcmd__unset_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer help unset commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__prune_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__prune_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer prune commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__set_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer set commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__unexempt_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__unexempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer unexempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__unset_commands] )) ||
+_pixi__subcmd__workspace__subcmd__exclude-newer__subcmd__unset_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace exclude-newer unset commands' commands "$@"
+}
 (( $+functions[_pixi__subcmd__workspace__subcmd__export_commands] )) ||
 _pixi__subcmd__workspace__subcmd__export_commands() {
     local commands; commands=(
@@ -11072,6 +12453,7 @@ _pixi__subcmd__workspace__subcmd__help_commands() {
 'platform:Commands to manage workspace platforms' \
 'version:Commands to manage workspace version' \
 'environment:Commands to manage workspace environments' \
+'exclude-newer:Commands to manage the \`exclude-newer\` configuration of the workspace' \
 'feature:Commands to manage workspace features' \
 'export:Commands to export workspaces to other formats' \
 'name:Commands to manage workspace name' \
@@ -11153,8 +12535,9 @@ _pixi__subcmd__workspace__subcmd__help__subcmd__activation__subcmd__script__subc
 (( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__channel_commands] )) ||
 _pixi__subcmd__workspace__subcmd__help__subcmd__channel_commands() {
     local commands; commands=(
-'add:Adds a channel to the manifest and updates the lock file' \
+'add:Adds channels to the manifest and updates the lock file' \
 'list:List the channels in the manifest' \
+'prepend:Moves or adds channels to the front of the manifest'\''s channel list and updates the lock file' \
 'remove:Remove channel(s) from the manifest and updates the lock file' \
     )
     _describe -t commands 'pixi workspace help channel commands' commands "$@"
@@ -11168,6 +12551,11 @@ _pixi__subcmd__workspace__subcmd__help__subcmd__channel__subcmd__add_commands() 
 _pixi__subcmd__workspace__subcmd__help__subcmd__channel__subcmd__list_commands() {
     local commands; commands=()
     _describe -t commands 'pixi workspace help channel list commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__channel__subcmd__prepend_commands] )) ||
+_pixi__subcmd__workspace__subcmd__help__subcmd__channel__subcmd__prepend_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace help channel prepend commands' commands "$@"
 }
 (( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__channel__subcmd__remove_commands] )) ||
 _pixi__subcmd__workspace__subcmd__help__subcmd__channel__subcmd__remove_commands() {
@@ -11239,6 +12627,48 @@ _pixi__subcmd__workspace__subcmd__help__subcmd__environment__subcmd__list_comman
 _pixi__subcmd__workspace__subcmd__help__subcmd__environment__subcmd__remove_commands() {
     local commands; commands=()
     _describe -t commands 'pixi workspace help environment remove commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer_commands] )) ||
+_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer_commands() {
+    local commands; commands=(
+'get:Show the \`exclude-newer\` and \`pypi-exclude-newer\` configuration' \
+'set:Set the cutoff, packages uploaded after it are excluded from the solve.' \
+'unset:Remove the cutoff, packages uploaded after it are no longer excluded' \
+'exempt:Exempt package releases from the cutoff.' \
+'unexempt:Remove the exemptions of packages.' \
+'prune:Remove the exemptions that no longer exempt anything.' \
+    )
+    _describe -t commands 'pixi workspace help exclude-newer commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__exempt_commands] )) ||
+_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__exempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace help exclude-newer exempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__get_commands] )) ||
+_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__get_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace help exclude-newer get commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__prune_commands] )) ||
+_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__prune_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace help exclude-newer prune commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__set_commands] )) ||
+_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__set_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace help exclude-newer set commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__unexempt_commands] )) ||
+_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__unexempt_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace help exclude-newer unexempt commands' commands "$@"
+}
+(( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__unset_commands] )) ||
+_pixi__subcmd__workspace__subcmd__help__subcmd__exclude-newer__subcmd__unset_commands() {
+    local commands; commands=()
+    _describe -t commands 'pixi workspace help exclude-newer unset commands' commands "$@"
 }
 (( $+functions[_pixi__subcmd__workspace__subcmd__help__subcmd__export_commands] )) ||
 _pixi__subcmd__workspace__subcmd__help__subcmd__export_commands() {
